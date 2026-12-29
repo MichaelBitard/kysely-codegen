@@ -1,10 +1,12 @@
-import ts from 'typescript';
+import ts from 'typescript/ast';
 import type { ExpressionNode } from '../ast/expression-node';
 import { GenericExpressionNode } from '../ast/generic-expression-node';
 import { IdentifierNode } from '../ast/identifier-node';
 import { LiteralNode } from '../ast/literal-node';
 import { RawExpressionNode } from '../ast/raw-expression-node';
 import { UnionExpressionNode } from '../ast/union-expression-node';
+import { createSourceFile } from 'typescript/ast/factory';
+import { API } from 'typescript/sync';
 
 /**
  * Parses a TypeScript type expression string into kysely-codegen AST nodes.
@@ -138,13 +140,17 @@ export class TypeExpressionParser {
 
     try {
       const sourceText = `type __T = ${typeExpression};`;
-      this.#sourceFile = ts.createSourceFile(
+      using api = new API();
+      this.#sourceFile = api.createSourceFile(
         'temp.ts',
         sourceText,
-        ts.ScriptTarget.Latest,
-        true,
-        ts.ScriptKind.TS,
-      );
+        {
+          scriptKind: ts.ScriptKind.TS,
+          // ts.ScriptTarget.Latest,
+          // true,
+        }
+        ,
+      ).sourceFile;
 
       const typeAlias = this.#sourceFile.statements.find((stmt) =>
         ts.isTypeAliasDeclaration(stmt),
@@ -178,14 +184,17 @@ export class TypeExpressionParser {
       // Wrap the type in a type alias to make it a valid TypeScript statement:
       const sourceText = `type __T = ${typeExpression};`;
 
+      using api = new API();
       // Create a TypeScript source file:
-      this.#sourceFile = ts.createSourceFile(
+      this.#sourceFile = api.createSourceFile(
         'temp.ts',
         sourceText,
-        ts.ScriptTarget.Latest,
-        true,
-        ts.ScriptKind.TS,
-      );
+        {
+          // target: ts.ScriptTarget.Latest,
+          // true,
+          scriptKind: ts.ScriptKind.TS,
+        }
+      ).sourceFile;
 
       // Find the type alias declaration:
       const typeAlias = this.#sourceFile.statements.find((stmt) =>

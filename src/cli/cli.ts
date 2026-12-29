@@ -212,7 +212,7 @@ export class Cli {
       ? { config: options.config, filepath: null }
       : loadConfig({ configFile });
     const configParseResult = configResult
-      ? configSchema.safeParse(configResult.config)
+      ? configSchema.safeParse('default' in (configResult.config as any) ? (configResult.config as any).default : configResult.config)
       : null;
     const configError = configParseResult?.error?.issues[0];
 
@@ -223,11 +223,11 @@ export class Cli {
     const config = configParseResult?.data;
     const configOptions = config
       ? compact({
-          ...config,
-          ...(configResult?.filepath && config.outFile
-            ? { outFile: resolve(configResult.filepath, '..', config.outFile) }
-            : {}),
-        })
+        ...config,
+        ...(configResult?.filepath && config.outFile
+          ? { outFile: resolve(configResult.filepath, '..', config.outFile) }
+          : {}),
+      })
       : {};
 
     const cliOptions = compact({

@@ -1,3 +1,3 @@
 import { SqliteAdapter } from '../sqlite/sqlite-adapter';
 
-export class KyselyBunSqliteAdapter extends SqliteAdapter {}
+export class KyselyBunSqliteAdapter extends SqliteAdapter { }

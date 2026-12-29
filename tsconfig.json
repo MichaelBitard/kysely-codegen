@@ -1,14 +1,17 @@
 {
   "compilerOptions": {
-    "allowSyntheticDefaultImports": true,
+    "rootDir": "src",
     "declaration": true,
     "erasableSyntaxOnly": true,
-    "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "isolatedModules": true,
-    "lib": ["dom", "dom.iterable", "esnext"],
-    "module": "commonjs",
-    "moduleResolution": "node",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "newLine": "lf",
     "noEmit": false,
     "noErrorTruncation": true,
@@ -20,8 +23,15 @@
     "sourceMap": true,
     "strict": true,
     "target": "es2020",
-    "types": ["bun", "vitest/globals"]
+    "types": [
+      "bun",
+      "vitest/globals"
+    ]
   },
-  "include": ["src"],
-  "exclude": ["**/*.snapshot.ts"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "**/*.snapshot.ts"
+  ]
 }
