@@ -1,0 +1,1 @@
+{"version":3,"file":"json-column-type-node.js","sources":["../../../src/generator/ast/json-column-type-node.ts"],"names":[],"mappings":";;;AACA,uEAAkE;AAElE,wBAAgC,SAAQ,+CAAqB;IAC3D,YACE,UAA0B,EAC1B,GAAG,IAGyD;QAE5D,KAAK,CAAC,gBAAgB,EAAE,CAAC,UAAU,EAAE,GAAG,IAAI,CAAC,CAAC,CAAC;IACjD,CAAC;CACF"}
